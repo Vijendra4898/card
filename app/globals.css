@@ -1,0 +1,358 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0
+}
+
+body {
+    background: #fff7f2;
+    color: #3b1430;
+    font: 16px/1.7 var(--body), sans-serif;
+    text-align: center;
+    overflow-x: hidden
+}
+
+section {
+    height: 100svh
+}
+
+.stars {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none
+}
+
+.hud {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: calc(18px + env(safe-area-inset-bottom));
+    display: flex;
+    justify-content: center;
+    padding: 0 16px;
+    perspective: 900px;
+    z-index: 2
+}
+
+.glass {
+    width: 100%;
+    max-width: 520px;
+    max-height: 44svh;
+    overflow: auto;
+    padding: 18px;
+    border-radius: 28px;
+    border: 1px solid #c2185b30;
+    background: #ffffffb3;
+    backdrop-filter: blur(14px);
+    box-shadow: 0 20px 50px #c2185b1f
+}
+
+h1 {
+    font: 400 clamp(1.6rem, 7vw, 2.5rem)/1.4 var(--display), serif;
+    background: linear-gradient(90deg, #a85d00, #c2185b, #a85d00);
+    background-size: 200%;
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+    animation: shine 4s linear infinite
+}
+
+@keyframes shine {
+    to {
+        background-position: 200%
+    }
+}
+
+.btn {
+    display: inline-block;
+    margin-top: 12px;
+    padding: 11px 28px;
+    border-radius: 40px;
+    background: linear-gradient(90deg, #a85d00, #c2185b);
+    color: #fff;
+    font-weight: 600;
+    text-decoration: none
+}
+
+.loader {
+    position: fixed;
+    inset: 0;
+    z-index: 9;
+    display: grid;
+    place-items: center;
+    background: #fff7f2;
+    font-size: 80px;
+    perspective: 600px
+}
+
+.bar {
+    position: fixed;
+    top: env(safe-area-inset-top);
+    left: 0;
+    right: 0;
+    height: 3px;
+    background: #c2185b;
+    transform-origin: 0;
+    z-index: 5
+}
+
+.music {
+    position: fixed;
+    top: calc(14px + env(safe-area-inset-top));
+    right: 14px;
+    z-index: 6;
+    padding: 8px 16px;
+    border: 1px solid #c2185b40;
+    border-radius: 30px;
+    background: #ffffffcc;
+    color: #3b1430;
+    font: 600 .9rem var(--body), sans-serif;
+    cursor: pointer
+}
+
+.glass {
+    padding: 22px 20px;
+    border: 2px solid transparent;
+    background: linear-gradient(#fffdfb, #fff3f6) padding-box, linear-gradient(135deg, #e0a43a, #c2185b, #e0a43a) border-box
+}
+
+h1 {
+    font-size: clamp(2rem, 9vw, 3rem);
+    line-height: 1.35;
+    padding-top: 4px
+}
+
+.divider {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    margin: 4px 0 10px;
+    color: #c2185b;
+    font-size: .85rem
+}
+
+.divider::before,
+.divider::after {
+    content: "";
+    width: 60px;
+    height: 1px;
+    background: linear-gradient(90deg, transparent, #e0a43a)
+}
+
+.divider::after {
+    transform: scaleX(-1)
+}
+
+.lead {
+    font-size: 1.1rem;
+    line-height: 1.9;
+    color: #5c2a4a
+}
+
+.event {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-top: 8px;
+    padding: 9px 14px;
+    text-align: left;
+    background: #fff;
+    border-radius: 16px;
+    border-left: 4px solid #c2185b;
+    box-shadow: 0 6px 16px #c2185b14
+}
+
+.event span {
+    font-size: 1.7rem
+}
+
+.event strong {
+    display: block;
+    color: #8e1248;
+    font-size: 1.05rem
+}
+
+.event small {
+    color: #6d4a5f;
+    font-size: .9rem
+}
+
+.btn {
+    box-shadow: 0 8px 22px #c2185b55
+}
+
+.photo {
+    position: fixed;
+    inset: -20px;
+    background-size: cover;
+    background-position: center;
+    filter: blur(6px);
+    pointer-events: none
+}
+
+.top {
+    position: fixed;
+    top: calc(52px + env(safe-area-inset-top));
+    left: 0;
+    right: 0;
+    pointer-events: none;
+    color: #8e1248
+}
+
+.ganesh {
+    height: 64px;
+    font-size: 46px;
+    line-height: 64px
+}
+
+.ganesh img {
+    height: 100%
+}
+
+.top h2 {
+    font: 400 2rem/1.3 var(--display), serif;
+    color: #c2185b
+}
+
+.glass {
+    max-width: 420px;
+    max-height: 34svh;
+    padding: 14px 16px;
+    border-radius: 22px
+}
+
+h1 {
+    font-size: 1.6rem
+}
+
+.lead {
+    font-size: .95rem;
+    line-height: 1.6
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px
+}
+
+.grid .event {
+    margin: 0;
+    padding: 6px 10px;
+    gap: 8px
+}
+
+.top {
+    z-index: 3
+}
+
+.top h2,
+.top small {
+    text-shadow: 0 0 8px #fff7f2, 0 0 16px #fff7f2, 0 0 24px #fff7f2
+}
+
+.hud {
+    perspective: none;
+    z-index: 4
+}
+
+.glass {
+    background: #fff;
+    border: 2px solid #e0a43a;
+    backdrop-filter: none;
+    -webkit-backdrop-filter: none;
+    filter: none
+}
+
+.glass h1 {
+    background: none;
+    color: #a80f4c;
+    -webkit-text-fill-color: #a80f4c;
+    animation: none;
+    text-shadow: none
+}
+
+.glass p,
+.glass .lead {
+    color: #3b1430;
+    font-weight: 600
+}
+
+.glass .event strong {
+    color: #8e1248
+}
+
+.glass .event small {
+    color: #3b1430
+}
+
+.toran {
+    position: fixed;
+    top: env(safe-area-inset-top);
+    left: 0;
+    right: 0;
+    z-index: 3;
+    display: flex;
+    justify-content: space-between;
+    overflow: hidden;
+    font-size: 22px;
+    pointer-events: none
+}
+
+.toran span {
+    display: inline-block;
+    transform-origin: top
+}
+
+.fall {
+    position: fixed;
+    top: -40px;
+    z-index: 3;
+    font-size: 18px;
+    pointer-events: none
+}
+
+.parade {
+    position: fixed;
+    left: 0;
+    right: 0;
+    bottom: env(safe-area-inset-bottom);
+    height: 70px;
+    overflow: hidden;
+    z-index: 3;
+    pointer-events: none
+}
+
+.march {
+    display: flex;
+    align-items: flex-end;
+    gap: 14px;
+    width: max-content;
+    height: 100%;
+    font-size: 42px
+}
+
+.march>span {
+    display: inline-block
+}
+
+.groom {
+    position: relative;
+    display: inline-block;
+    font-size: 52px
+}
+
+.groom i {
+    position: absolute;
+    top: -6px;
+    left: 35%;
+    font-size: 24px;
+    font-style: normal
+}
+
+.hud {
+    bottom: calc(76px + env(safe-area-inset-bottom))
+}
